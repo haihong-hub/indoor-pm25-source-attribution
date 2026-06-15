@@ -16,6 +16,8 @@ This repository is intended to contain reproducible analysis code, data-audit sc
 scripts/
   data_audit/
     01_wh_inf_bl_followup_checks.R
+  layer1_descriptive/
+    01_wh_inf_bl_layer1_descriptive.py
 src/
 docs/
 ```
@@ -42,6 +44,10 @@ Scripts should read private data through local paths or environment variables, f
 Sys.setenv(IAQ_DATA_DIR = "E:/msc_2026_machine_learning_indoor_air/data")
 ```
 
+```powershell
+$env:IAQ_WH_INF_BL_PARQUET="E:/msc_2026_machine_learning_indoor_air/haihong/processed/wh_inf_bl.parquet"
+```
+
 ## Current Scripts
 
 ### `scripts/data_audit/01_wh_inf_bl_followup_checks.R`
@@ -63,7 +69,33 @@ Sys.setenv(IAQ_DATA_DIR = "E:/msc_2026_machine_learning_indoor_air/data")
 source("scripts/data_audit/01_wh_inf_bl_followup_checks.R")
 ```
 
+### `scripts/layer1_descriptive/01_wh_inf_bl_layer1_descriptive.py`
+
+Reproduces the first-pass Layer 1 descriptive analysis for the hourly `wh_inf_bl` infiltration dataset. The script is intentionally descriptive and hypothesis-generating. It does not run significance tests and does not make causal source-attribution claims.
+
+It produces non-private derived summary tables and exploratory figures under `outputs/layer1_descriptive/`, including:
+
+- cohort and valid-hour coverage summaries;
+- per-home indoor PM2.5 summaries;
+- HomeID × CampaignID × Room summaries for indoor PM2.5 and infiltration factor;
+- quality keep-rate summaries;
+- heating versus non-heating descriptive checks;
+- exploratory baseline overlay plots.
+
+Run in PowerShell:
+
+```powershell
+cd E:/MyCodes/indoor-pm25-source-attribution
+$env:IAQ_WH_INF_BL_PARQUET="E:/msc_2026_machine_learning_indoor_air/haihong/processed/wh_inf_bl.parquet"
+py scripts/layer1_descriptive/01_wh_inf_bl_layer1_descriptive.py
+```
+
+Optional output directory override:
+
+```powershell
+$env:IAQ_OUTPUT_DIR="E:/msc_2026_machine_learning_indoor_air/haihong/outputs/layer1_descriptive"
+```
+
 ## Status
 
 Early research-code repository. Methods and algorithms are under active development.
-
